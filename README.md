@@ -46,6 +46,8 @@ Each completed project should include its **objective, design decisions, impleme
 
 Read the [first build status update](updates/2026-11-foundation-status.md) for a concise account of the initial milestone.
 
+The [cybersecurity portfolio setup guide](updates/2026-11-portfolio-setup.md) documents the public site, custom domain, and design choices.
+
 ## Publication and safety
 
 This repository is a curated public portfolio. Administrative credentials, private keys, live configurations, internal addressing, sensitive logs and unreviewed exports are intentionally excluded. Some lab documentation remains private.
