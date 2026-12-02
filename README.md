@@ -4,7 +4,7 @@ A continuously evolving, self-hosted environment for practicing **security infra
 
 I'm building this lab to learn by doing: design a system, implement it, validate its security controls, document failures and tradeoffs, and improve the result. The goal is a reproducible engineering portfolio, not just a collection of installed tools.
 
-> **Project status:** Foundation established; security monitoring is operational. Additional platforms and automation are planned and will be published only after validation.
+> **December 2026:** Network and SIEM foundation operational. Host management hardened; backup restoration is the next priority.
 
 ## Current progress
 
@@ -14,6 +14,7 @@ I'm building this lab to learn by doing: design a system, implement it, validate
 | Virtualization | **Implemented** | Proxmox installed on repurposed workstation hardware and accessible through its management interface |
 | Security monitoring | **Implemented** | Wazuh deployed in an isolated VM; dashboard available |
 | Firewall telemetry | **Implemented** | Palo Alto syslog delivered to the SIEM and security events visible |
+| Host management security | **Implemented** | Key-only SSH, web MFA, active host firewall and tested rollback; independent deny tests pending |
 | Backups and recovery | **In progress** | Initial VM backup performed; independent backup storage and restore testing remain |
 | Detection-as-code | **Planned** | Versioned rules, representative test events, CI checks and tuning |
 | Agent-assisted SOC | **Planned** | Scoped, read-only investigations and human-approved response actions |
@@ -44,7 +45,8 @@ The lab remains physically compact and will grow in stages based on learning val
 
 Each completed project should include its **objective, design decisions, implementation notes, validation evidence, problems encountered, remediation, and lessons learned**. Configurations and sample events will be sanitized before being published.
 
-Read the [first build status update](updates/2026-11-foundation-status.md) for a concise account of the initial milestone.
+- [December 1: Host hardening and firewall recovery](updates/2026-12-infrastructure-hardening.md)
+- [November: Foundation build](updates/2026-11-foundation-status.md)
 
 The [cybersecurity portfolio setup guide](updates/2026-11-portfolio-setup.md) documents the public site, custom domain, and design choices.
 
