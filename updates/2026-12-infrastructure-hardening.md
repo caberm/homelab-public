@@ -1,23 +1,25 @@
-# Infrastructure Resilience & Management-Plane Hardening
-December 2026
+# Hardening Proxmox and recovering from a firewall lockout
 
-## Objective
-Before adding more workloads, I wanted to verify that the existing virtualization platform could recover from a shutdown and establish a repeatable security and hardware health baseline.
+December 1, 2026
 
-## Implementation and validation
-- Verified host recovery, persistent storage mounts, automatic startup of the SIEM VM and absence of failed system services.
-- Assessed SMART health of the SSD and HDD; both passed, including a short HDD self-test. The aging bulk drive reinforced the need for independent backups and restore testing.
-- Installed temperature monitoring and recorded a light-load thermal baseline. Evaluated dynamic CPU frequency management; actual energy savings remain unmeasured.
-- Refreshed package indexes and confirmed no updates were offered by the configured repositories.
-- Transitioned SSH to key-based authentication, rotated the initial administrator credential and configured web management MFA. Validated both successful key login and rejection of password-only SSH.
-- Activated host-level firewall controls with a default-deny inbound policy and source-specific administrative access. Verified authorized connectivity, active rule ordering and IPv4/IPv6 policy compilation.
-- Tested an independent timed rollback during a real management-plane lockout, corrected rule precedence and safely reactivated enforcement.
-- Verified all four SIEM services, available storage and memory, syslog listening and fresh decoded firewall policy-deny alerts following the infrastructure changes.
+Before adding more workloads, I checked whether my existing lab could recover from a shutdown and whether its management access was adequately protected.
 
-## Engineering lessons
-A successful boot does not establish service health, and a passing SMART result does not guarantee a disk will remain reliable. Security changes should be tested for both permitted and denied behavior, with recovery access preserved before enforcing restrictive policies. During this session, an incorrectly ordered deny rule interrupted management access. A preconfigured rollback mechanism executed successfully, and the corrected policy was validated before retaining enforcement. The lesson: stage and review a complete policy rather than reordering live rules.
+## What changed
 
-## Next steps
-Complete independent negative firewall tests and fresh indexed-event verification, test independent backup recovery, and measure power consumption before selecting a UPS.
+The host rebooted successfully, storage mounted, and the Wazuh VM started automatically. Both drives passed SMART checks, including a short HDD self-test. The age of the bulk drive makes independent backups a priority despite those results. I also recorded temperatures and tried dynamic CPU frequency scaling; I haven't measured power savings yet.
 
-This update describes verified results and outstanding tests separately. Sensitive configuration details and operational evidence remain private.
+I moved SSH to key-only authentication, rotated the initial administrator password, configured web MFA, and enabled the Proxmox host firewall. Fresh key-based SSH succeeded and password-only authentication was rejected.
+
+## A firewall change that went wrong
+
+While rearranging live firewall rules, I put a deny rule ahead of its corresponding allow rule and lost access to the web interface. New SSH connections also failed. A timed rollback I had armed beforehand executed successfully, and access returned without a host reboot.
+
+I corrected the rule order with enforcement disabled, reactivated the firewall under another rollback timer, and checked the running IPv4 and IPv6 rules. Authorized connectivity passed. I still need to test rejection from an independent unauthorized source.
+
+The main lesson was to stage and review the full policy before activation rather than reorder live rules. I've documented the recovery procedure privately so I can repeat it.
+
+## SIEM verification
+
+All four Wazuh services were active after the changes. I confirmed that the syslog listener was running and that recent Palo Alto policy-deny events had been decoded into alerts. A fresh dashboard search is still outstanding.
+
+Next: independent backups and a restore exercise, negative firewall tests, and power measurements for UPS sizing.
